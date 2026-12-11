@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>扫雷 · Minesweeper</title>
+<meta name="description" content="一个干净利落的网页版扫雷：三种难度、首击必安全、支持右键插旗与长按标记、记录最佳成绩。">
+<meta name="theme-color" content="#eef1f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11151e" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="扫雷 · Minesweeper">
+<meta property="og:description" content="网页版扫雷，开箱即玩。">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="head">
+      <h1>扫雷</h1>
+      <p class="sub">Minesweeper</p>
+    </header>
+
+    <nav class="levels" id="levels" aria-label="难度">
+      <button class="lv is-active" data-level="beginner">初级<span>9 × 9 · 10 雷</span></button>
+      <button class="lv" data-level="intermediate">中级<span>16 × 16 · 40 雷</span></button>
+      <button class="lv" data-level="expert">高级<span>30 × 16 · 99 雷</span></button>
+      <button class="lv" data-level="custom" id="customBtn">自定义<span>自己定</span></button>
+    </nav>
+
+    <section class="custom" id="customPanel" hidden>
+      <label>列 <input id="inCols" type="number" inputmode="numeric" min="5" max="30" value="12"></label>
+      <label>行 <input id="inRows" type="number" inputmode="numeric" min="5" max="24" value="12"></label>
+      <label>雷 <input id="inMines" type="number" inputmode="numeric" min="1" max="500" value="24"></label>
+      <button class="go" id="customGo">开始</button>
+    </section>
+
+    <section class="game">
+      <div class="hud">
+        <div class="counter" id="mineCount" aria-label="剩余雷数">010</div>
+        <button class="reset" id="reset" aria-label="重新开始">🙂</button>
+        <div class="counter" id="timer" aria-label="用时">000</div>
+      </div>
+      <div class="board-wrap">
+        <div class="board" id="board" role="grid" aria-label="雷区"></div>
+      </div>
+    </section>
+
+    <div class="bar">
+      <button class="flag-toggle" id="flagMode" aria-pressed="false">🚩 标记模式</button>
+      <div class="best" id="best"></div>
+    </div>
+
+    <details class="help">
+      <summary>怎么玩</summary>
+      <ul>
+        <li><b>左键</b>翻开格子，数字表示周围 8 格的雷数。</li>
+        <li><b>右键</b>插旗（触屏为<b>长按</b>），也可以打开「标记模式」单指操作。</li>
+        <li>点击已翻开的数字，若周围旗数等于该数字，会自动翻开其余相邻格子。</li>
+        <li>第一次点击永远不会踩雷。清空所有非雷格即获胜，成绩会记在本机。</li>
+        <li>快捷键：<kbd>R</kbd> 重开，<kbd>F</kbd> 切换标记模式。</li>
+      </ul>
+    </details>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/game.js"></script>
+</body>
+</html>
